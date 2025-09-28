@@ -2,10 +2,10 @@ import { CheckCircle, Users, Award, Calendar } from "lucide-react";
 
 const About = () => {
   const stats = [
-    { icon: Calendar, number: "15+", label: "Years Experience" },
-    { icon: Users, number: "500+", label: "Happy Clients" },
+    { icon: Calendar, number: "10+", label: "Years Experience" },
+    { icon: Users, number: "300+", label: "Happy Clients" },
     { icon: CheckCircle, number: "750+", label: "Projects Completed" },
-    { icon: Award, number: "25+", label: "Awards Won" },
+    { icon: Award, number: "10+", label: "Awards Won" },
   ];
 
   const features = [
@@ -20,7 +20,7 @@ const About = () => {
   return (
     <section id="about" className="py-20 bg-secondary/30">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-4xl mx-auto">
           {/* Content */}
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-6">
@@ -28,7 +28,7 @@ const About = () => {
             </h2>
             
             <p className="text-lg text-muted-foreground mb-6">
-              With over 15 years of experience in the construction industry, APOL HOME BUILDERS NIG LTD has established itself as a trusted name in residential and commercial construction across Nigeria.
+              With over 10 years of experience in the construction industry, APOL HOME BUILDERS NIG LTD has established itself as a trusted name in residential and commercial construction across Nigeria.
             </p>
             
             <p className="text-lg text-muted-foreground mb-8">
@@ -43,19 +43,6 @@ const About = () => {
                   <span className="text-foreground">{feature}</span>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* Placeholder for image */}
-          <div className="relative">
-            <div className="aspect-square bg-gradient-to-br from-chocolate-light to-chocolate-medium rounded-2xl shadow-lg flex items-center justify-center">
-              <div className="text-center text-white">
-                <div className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-12 h-12" />
-                </div>
-                <p className="text-lg font-semibold">Your Team Photo</p>
-                <p className="text-sm opacity-80">Will be placed here</p>
-              </div>
             </div>
           </div>
         </div>

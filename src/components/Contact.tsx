@@ -3,23 +3,69 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { useState } from "react";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    projectType: '',
+    message: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const subject = `New Contact Form Submission - ${formData.projectType}`;
+    const body = `
+Name: ${formData.firstName} ${formData.lastName}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Project Type: ${formData.projectType}
+
+Message:
+${formData.message}
+    `.trim();
+
+    const mailtoLink = `mailto:ABIODUNOLUWATAYO02@GMAIL.COM?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoLink);
+    
+    // Reset form
+    setFormData({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      projectType: '',
+      message: ''
+    });
+  };
+
   const contactInfo = [
     {
       icon: Phone,
       title: "Phone",
-      details: ["+234 xxx xxx xxxx", "+234 xxx xxx xxxx"],
+      details: ["+234 816 322 5040"],
     },
     {
       icon: Mail,
       title: "Email",
-      details: ["info@apolhomebuilders.com", "projects@apolhomebuilders.com"],
+      details: ["ABIODUNOLUWATAYO02@GMAIL.COM"],
     },
     {
       icon: MapPin,
       title: "Address",
-      details: ["123 Construction Avenue", "Lagos, Nigeria"],
+      details: ["NO. 29, HARMONY ESTATE, LAJO, OFFIN, IGBOGBO", "IKORODU, LAGOS STATE, NIGERIA"],
     },
     {
       icon: Clock,
@@ -47,62 +93,100 @@ const Contact = () => {
               <CardTitle className="text-2xl text-primary">Send Us a Message</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit}>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">
+                      First Name
+                    </label>
+                    <Input 
+                      name="firstName"
+                      value={formData.firstName}
+                      onChange={handleInputChange}
+                      placeholder="John" 
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">
+                      Last Name
+                    </label>
+                    <Input 
+                      name="lastName"
+                      value={formData.lastName}
+                      onChange={handleInputChange}
+                      placeholder="Doe" 
+                      required
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    First Name
+                    Email Address
                   </label>
-                  <Input placeholder="John" />
+                  <Input 
+                    name="email"
+                    type="email" 
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="john.doe@example.com" 
+                    required
+                  />
                 </div>
+
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
-                    Last Name
+                    Phone Number
                   </label>
-                  <Input placeholder="Doe" />
+                  <Input 
+                    name="phone"
+                    type="tel" 
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    placeholder="+234 816 322 5040" 
+                    required
+                  />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Email Address
-                </label>
-                <Input type="email" placeholder="john.doe@example.com" />
-              </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Project Type
+                  </label>
+                  <select 
+                    name="projectType"
+                    value={formData.projectType}
+                    onChange={handleInputChange}
+                    className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground"
+                    required
+                  >
+                    <option value="">Select a project type</option>
+                    <option value="Residential Construction">Residential Construction</option>
+                    <option value="Commercial Construction">Commercial Construction</option>
+                    <option value="Renovation">Renovation</option>
+                    <option value="Interior Design">Interior Design</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
 
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Phone Number
-                </label>
-                <Input type="tel" placeholder="+234 xxx xxx xxxx" />
-              </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">
+                    Message
+                  </label>
+                  <Textarea 
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    placeholder="Tell us about your project requirements..." 
+                    className="min-h-32"
+                    required
+                  />
+                </div>
 
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Project Type
-                </label>
-                <select className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground">
-                  <option>Select a project type</option>
-                  <option>Residential Construction</option>
-                  <option>Commercial Construction</option>
-                  <option>Renovation</option>
-                  <option>Interior Design</option>
-                  <option>Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Message
-                </label>
-                <Textarea 
-                  placeholder="Tell us about your project requirements..." 
-                  className="min-h-32"
-                />
-              </div>
-
-              <Button className="w-full bg-primary hover:bg-primary/90">
-                Send Message
-              </Button>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
+                  Send Message
+                </Button>
+              </form>
             </CardContent>
           </Card>
 
@@ -130,16 +214,6 @@ const Contact = () => {
               </Card>
             ))}
 
-            {/* Map Placeholder */}
-            <Card className="overflow-hidden">
-              <div className="aspect-video bg-gradient-to-br from-chocolate-light to-chocolate-medium flex items-center justify-center">
-                <div className="text-center text-white">
-                  <MapPin className="w-16 h-16 mx-auto mb-4 opacity-80" />
-                  <p className="text-lg font-semibold">Interactive Map</p>
-                  <p className="text-sm opacity-80">Will be embedded here</p>
-                </div>
-              </div>
-            </Card>
           </div>
         </div>
       </div>

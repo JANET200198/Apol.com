@@ -28,13 +28,15 @@ const Hero = () => {
             <Button 
               size="lg" 
               className="bg-gold hover:bg-gold/90 text-chocolate-dark font-semibold px-8 py-4 text-lg"
+              onClick={() => window.open(`https://wa.me/2348163225040`, '_blank')}
             >
-              Get Free Quote
+              Contact Us
             </Button>
             <Button 
               variant="outline" 
               size="lg" 
               className="border-2 border-white text-white hover:bg-white hover:text-chocolate-dark font-semibold px-8 py-4 text-lg"
+              onClick={() => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })}
             >
               View Our Work
             </Button>

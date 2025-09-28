@@ -31,7 +31,7 @@ const Footer = () => {
               APOL HOME BUILDERS
             </h3>
             <p className="text-cream/80 mb-6 leading-relaxed">
-              Building dreams into reality with over 15 years of construction excellence across Nigeria. Your trusted partner for quality construction.
+              Building dreams into reality with over 10 years of construction excellence across Nigeria. Your trusted partner for quality construction.
             </p>
             
             {/* Social Links */}
@@ -88,17 +88,17 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-gold flex-shrink-0" />
-                <span className="text-cream/80">+234 xxx xxx xxxx</span>
+                <span className="text-cream/80">+234 816 322 5040</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-gold flex-shrink-0" />
-                <span className="text-cream/80">info@apolhomebuilders.com</span>
+                <span className="text-cream/80">ABIODUNOLUWATAYO02@GMAIL.COM</span>
               </div>
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
                 <span className="text-cream/80">
-                  123 Construction Avenue<br />
-                  Lagos, Nigeria
+                  NO. 29, HARMONY ESTATE, LAJO, OFFIN, IGBOGBO<br />
+                  IKORODU, LAGOS STATE, NIGERIA
                 </span>
               </div>
             </div>
